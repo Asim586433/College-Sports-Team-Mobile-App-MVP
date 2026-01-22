@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamSync - College Sports App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: '#ef4444';
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem 1.5rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            padding: 0.8rem 0;
+            border-top: 1px solid #e2e8f0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item i {
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        /* Main Content */
+        .container {
+            padding: 1.5rem;
+            padding-bottom: 6rem; /* Space for nav */
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .card-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .card-content {
+            line-height: 1.5;
+        }
+        
+        /* Schedule Items */
+        .schedule-item {
+            display: flex;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .schedule-time {
+            width: 80px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .schedule-details {
+            flex: 1;
+        }
+        
+        .schedule-title {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .schedule-location {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Performance Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #eff6ff;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.3rem 0;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Chat Messages */
+        .message {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .message-content {
+            background: #f1f5f9;
+            padding: 0.8rem;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        
+        .message-text {
+            font-size: 0.95rem;
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-align: right;
+            margin-top: 0.3rem;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .action-btn {
+            background: white;
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 1.2rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #eff6ff;
+            transform: translateY(-3px);
+        }
+        
+        .action-btn i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .action-btn span {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.2rem;
+            }
+            
+            .header {
+                padding: 1.2rem 1.2rem 0.8rem;
+            }
+            
+            .header h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>TeamSync</h1>
+        <p>College Sports Team Management</p>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Welcome back, Coach!</div>
+                <div style="background: var(--success); color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem;">
+                    <i class="fas fa-circle"></i> Online
+                </div>
+            </div>
+            <div class="card-content">
+                <p>Your team has 3 upcoming events this week. Don't forget to log your players' performance stats after today's practice!</p>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-btn">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Schedule Event</span>
+            </div>
+            <div class="action-btn">
+                <i class="fas fa-chart-line"></i>
+                <span>Track Stats</span>
+            </div>
+            <div class="action-btn">
+                <i class="fas fa-bullhorn"></i>
+                <span>Send Alert</span>
+            </div>
+        </div>
+        
+        <!-- Upcoming Schedule -->
+        <h2 class="section-title">Upcoming Schedule</h2>
+        <div class="card">
+            <div class="schedule-item">
+                <div class="schedule-time">Today<br>4:00 PM</div>
+                <div class="schedule-details">
+                    <div class="schedule-title">Team Practice</div>
+                    <div class="schedule-location"><i class="fas fa-map-marker-alt"></i> Field House B</div>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">Tomorrow<br>9:00 AM</div>
+                <div class="schedule-details">
+                    <div class="schedule-title">Scrimmage vs State U</div>
+                    <div class="schedule-location"><i class="fas fa-map-marker-alt"></i> Main Stadium</div>
+                </div>
+            </div>
+            <div class="schedule-item">
+                <div class="schedule-time">Sat<br>2:00 PM</div>
+                <div class="schedule-details">
+                    <div class="schedule-title">Team Meeting</div>
+                    <div class="schedule-location"><i class="fas fa-map-marker-alt"></i> Locker Room</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Stats -->
+        <h2 class="section-title">Team Performance</h2>
+        <div class="card">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">87%</div>
+                    <div class="stat-label">Practice Attendance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Avg. Points/Game</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Wins This Season</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">Free Throw %</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Team Communication -->
+        <h2 class="section-title">Team Chat</h2>
+        <div class="card">
+            <div class="message">
+                <div class="message-avatar">AJ</div>
+                <div class="message-content">
+                    <div class="message-sender">Alex Johnson</div>
+                    <div class="message-text">Coach, I might be 15 mins late to practice today. Car trouble.</div>
+                    <div class="message-time">9:42 AM</div>
+                </div>
+            </div>
+            <div class="message">
+                <div class="message-avatar">MC</div>
+                <div class="message-content">
+                    <div class="message-sender">Maria Chen</div>
+                    <div class="message-text">Got the new playbook uploaded to the shared drive!</div>
+                    <div class="message-time">10:15 AM</div>
+                </div>
+            </div>
+            <div class="message">
+                <div class="message-avatar">TS</div>
+                <div class="message-content">
+                    <div class="message-sender">Team Sync</div>
+                    <div class="message-text">Reminder: Equipment check tomorrow at 3 PM in the equipment room.</div>
+                    <div class="message-time">11:00 AM</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Schedule</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Stats</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+    
+    <div class="footer">
+        <p>TeamSync MVP • College Sports Management</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">© 2026 TeamSync. All rights reserved.</p>
+    </div>
+
+    <script>
+        // Simple interactivity for demo purposes
+        document.querySelectorAll('.action-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const action = this.querySelector('span').textContent;
+                alert(`MVP Feature: ${action} would open here in the full app!`);
+            });
+        });
+        
+        // Navigation highlighting
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
